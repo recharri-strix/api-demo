@@ -1,0 +1,14 @@
+{
+  "name": "api-demo",
+  "version": "1.0.0",
+  "description": "Microservicio de ejemplo para el TP de CI centralizada",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
