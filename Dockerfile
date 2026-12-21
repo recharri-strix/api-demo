@@ -1,12 +1,12 @@
 # ---- Etapa de build: instala dependencias con herramientas completas ----
-FROM node:22-alpine AS build
+FROM node:14-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 COPY src ./src
 
 # ---- Etapa de ejecucion: solo runtime y artefactos necesarios ----
-FROM node:22-alpine AS runtime
+FROM node:14-alpine AS runtime
 ENV NODE_ENV=production
 # Quitar gestores de paquetes (npm, npx, yarn, corepack): no se usan en runtime y reducen la superficie de ataque
 RUN rm -rf /usr/local/lib/node_modules /opt/yarn-* \
